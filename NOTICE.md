@@ -1,0 +1,2 @@
+# Provenance
+Cast & Grain is a fictional original object-study template, not a real business, commercial product, commission or manufacturer. All fourteen vectors are original conceptual geometric illustrations; no proprietary template source/assets, photography or font files are included. System typography may vary by platform. The concept drawings make no engineering, dimensions, load, fit or manufacturing claims. No license grant is issued by this draft.
