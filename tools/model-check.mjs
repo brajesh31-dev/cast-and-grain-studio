@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {filterProjects,compareProjects,stageIndex} from '../src/model.mjs';
+const {projects}=JSON.parse(await readFile(new URL('../src/catalog.json',import.meta.url)));
+assert.equal(filterProjects(projects).length,4);
+assert.deepEqual(filterProjects(projects,{category:'Shelf',material:'Aluminium'}).map(p=>p.slug),['tess']);
+assert.deepEqual(filterProjects(projects,{query:'  CORK  '}).map(p=>p.slug),['rest']);
+assert.deepEqual(filterProjects(projects,{category:'Desk',material:'Wood'}),[]);
+assert.deepEqual(compareProjects(projects,['rest','rest','unknown','orbit','span']).map(p=>p.slug),['rest','orbit']);
+assert.deepEqual(compareProjects(projects,null),[]);
+assert.equal(stageIndex(2),2);assert.equal(stageIndex(-1),0);assert.equal(stageIndex(3),0);assert.equal(stageIndex(1.5),0);
+console.log('PASS filtered intersections, trimmed search, empty result, distinct bounded comparisons, stage index bounds.');
